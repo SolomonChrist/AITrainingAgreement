@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Training Agreement</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0c09;
+    --parchment: #f5f0e8;
+    --parchment-mid: #ede5d0;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --gold-pale: #f0d080;
+    --red-seal: #8b1a1a;
+    --column-rule: #c8b89a;
+    --text-body: #1a1610;
+    --text-muted: #5a4f3c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a2218;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--text-body);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  /* Outer frame */
+  .outer-frame {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--parchment);
+    border: 3px solid var(--gold);
+    box-shadow:
+      0 0 0 8px #2a2218,
+      0 0 0 10px var(--gold),
+      0 30px 80px rgba(0,0,0,0.8),
+      inset 0 0 60px rgba(184,134,11,0.06);
+    position: relative;
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    z-index: 10;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner-tl { top: -2px; left: -2px; }
+  .corner-tr { top: -2px; right: -2px; transform: scaleX(-1); }
+  .corner-bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+  .corner-br { bottom: -2px; right: -2px; transform: scale(-1); }
+
+  /* Header band */
+  .header-band {
+    background: var(--ink);
+    padding: 50px 60px 40px;
+    text-align: center;
+    position: relative;
+    border-bottom: 4px double var(--gold);
+  }
+
+  .header-band::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 20px;
+    background: var(--ink);
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+  }
+
+  .version-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .doc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--parchment);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 20px rgba(184,134,11,0.4);
+  }
+
+  .doc-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+    justify-content: center;
+  }
+  .header-rule-line {
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .header-rule-line.right {
+    background: linear-gradient(270deg, transparent, var(--gold));
+  }
+  .header-rule-gem {
+    color: var(--gold-light);
+    font-size: 18px;
+  }
+
+  .open-source-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 20px;
+    border: 1px solid var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold-pale);
+    text-transform: uppercase;
+  }
+
+  /* Main document body */
+  .doc-body {
+    padding: 60px 70px;
+  }
+
+  /* Preamble block */
+  .preamble-block {
+    border-left: 4px solid var(--gold);
+    border-right: 4px solid var(--gold);
+    padding: 30px 36px;
+    margin-bottom: 50px;
+    background: linear-gradient(to bottom, rgba(184,134,11,0.04), transparent);
+    text-align: center;
+  }
+
+  .preamble-block p {
+    font-size: 15.5px;
+    line-height: 1.9;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .preamble-block .whereas {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: normal;
+    color: var(--text-body);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  /* Recitals */
+  .recitals {
+    margin-bottom: 50px;
+    padding: 28px 32px;
+    border: 1px solid var(--column-rule);
+    background: rgba(184,134,11,0.025);
+  }
+
+  .recitals-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .recital-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .recital-item .whereas-word {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Section styling */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .section-body {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-body);
+  }
+
+  .section-body p {
+    margin-bottom: 14px;
+  }
+
+  .subsection {
+    margin-bottom: 18px;
+    padding-left: 24px;
+    border-left: 2px solid var(--column-rule);
+  }
+
+  .subsection-label {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .clause-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .clause-list li {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .clause-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--gold);
+    font-weight: 400;
+    flex-shrink: 0;
+    margin-top: 4px;
+    min-width: 36px;
+  }
+
+  /* Definition term */
+  .def-term {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* Highlighted clause */
+  .highlight-clause {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 24px 30px;
+    margin: 24px 0;
+    border-left: 5px solid var(--gold);
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .highlight-clause strong {
+    color: var(--gold-pale);
+  }
+
+  /* Formula display */
+  .formula-block {
+    border: 1px solid var(--gold);
+    padding: 20px 28px;
+    margin: 20px 0;
+    background: rgba(184,134,11,0.04);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .formula-block .formula-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  /* Table */
+  .legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .legal-table th {
+    background: var(--ink);
+    color: var(--gold-pale);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .legal-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--column-rule);
+    line-height: 1.6;
+  }
+
+  .legal-table tr:nth-child(even) td {
+    background: rgba(184,134,11,0.03);
+  }
+
+  /* Divider */
+  .ornamental-divider {
+    text-align: center;
+    color: var(--gold);
+    font-size: 20px;
+    margin: 40px 0;
+    letter-spacing: 16px;
+    opacity: 0.6;
+  }
+
+  /* Signature block */
+  .signature-section {
+    margin-top: 60px;
+    border-top: 3px double var(--gold);
+    padding-top: 40px;
+  }
+
+  .signature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .sig-block {
+    border-top: 1px solid var(--ink);
+    padding-top: 12px;
+  }
+
+  .sig-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .sig-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .sig-blank {
+    height: 40px;
+    border-bottom: 1px solid var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  /* Footer */
+  .doc-footer {
+    background: var(--ink);
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--gold);
+  }
+
+  .footer-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(240,208,128,0.6);
+    text-transform: uppercase;
+  }
+
+  .seal-mark {
+    font-size: 32px;
+    opacity: 0.7;
+  }
+
+  /* Notice box */
+  .notice-box {
+    border: 2px solid var(--red-seal);
+    padding: 16px 22px;
+    margin: 24px 0;
+    font-size: 13.5px;
+    color: var(--red-seal);
+    line-height: 1.7;
+  }
+
+  .notice-box strong {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Page number style */
+  .page-num {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--column-rule);
+    margin: 30px 0 0;
+  }
+
+  @media (max-width: 650px) {
+    .doc-body { padding: 30px 24px; }
+    .header-band { padding: 36px 24px 30px; }
+    .doc-title { font-size: 28px; }
+    .signature-grid { grid-template-columns: 1fr; }
+    .doc-footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="outer-frame">
+
+  <!-- Corner ornaments -->
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L58 2 L2 58 Z" fill="none" stroke="#b8860b" stroke-width="1.5"/>
+      <path d="M2 2 L30 2 L2 30 Z" fill="#b8860b" opacity="0.2"/>
+      <circle cx="2" cy="2" r="4" fill="#b8860b"/>
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L58 2 L2 58 Z" fill="none" stroke="#b8860b" stroke-width="1.5"/>
+      <path d="M2 2 L30 2 L2 30 Z" fill="#b8860b" opacity="0.2"/>
+      <circle cx="2" cy="2" r="4" fill="#b8860b"/>
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L58 2 L2 58 Z" fill="none" stroke="#b8860b" stroke-width="1.5"/>
+      <path d="M2 2 L30 2 L2 30 Z" fill="#b8860b" opacity="0.2"/>
+      <circle cx="2" cy="2" r="4" fill="#b8860b"/>
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L58 2 L2 58 Z" fill="none" stroke="#b8860b" stroke-width="1.5"/>
+      <path d="M2 2 L30 2 L2 30 Z" fill="#b8860b" opacity="0.2"/>
+      <circle cx="2" cy="2" r="4" fill="#b8860b"/>
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <div class="header-band">
+    <div class="version-tag">Version 1.0 — Public Release — Open Source</div>
+    <div class="doc-title">AI Training Agreement</div>
+    <div class="doc-subtitle">A Framework for Human Skill Equity in the Age of Artificial Intelligence</div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #d4a017; margin-top: 10px; opacity: 0.9;">Original base created by Solomon Christ AI</div>
+    <div class="header-rule">
+      <div class="header-rule-line"></div>
+      <div class="header-rule-gem">✦</div>
+      <div class="header-rule-gem">✦</div>
+      <div class="header-rule-gem">✦</div>
+      <div class="header-rule-line right"></div>
+    </div>
+    <div class="open-source-badge">MIT Open Source License · github.com</div>
+  </div>
+
+  <div class="doc-body">
+
+    <!-- Preamble -->
+    <div class="preamble-block">
+      <span class="whereas">Preamble</span>
+      <p>This Agreement is conceived upon the recognition that the human mind — its accumulated knowledge, lived expertise, and refined professional judgment — is the foundational raw material upon which all artificial intelligence is built. Where the industrial age extracted physical labour and the information age extracted time, the AI age shall not extract the intellect of workers without fair, lasting, and proportionate compensation. This Agreement establishes a legal standard by which that compensation is made whole: in perpetuity, in equity, and in dignity.</p>
+    </div>
+
+    <!-- Recitals -->
+    <div class="recitals">
+      <div class="recitals-title">Recitals</div>
+      <div class="recital-item">
+        <span class="whereas-word">WHEREAS,</span>
+        <span>artificial intelligence systems derive their functional value primarily from the training inputs provided by human experts, practitioners, and knowledge workers;</span>
+      </div>
+      <div class="recital-item">
+        <span class="whereas-word">WHEREAS,</span>
+        <span>once an individual's expertise is encoded into an AI system, the economic benefit of that expertise continues to accrue to the company indefinitely, long after the individual's engagement has concluded;</span>
+      </div>
+      <div class="recital-item">
+        <span class="whereas-word">WHEREAS,</span>
+        <span>existing employment and intellectual property frameworks were designed for an era in which labour produced discrete outputs, not perpetual productive capacity embedded in machine systems;</span>
+      </div>
+      <div class="recital-item">
+        <span class="whereas-word">WHEREAS,</span>
+        <span>the parties hereto acknowledge that a new contractual standard is required to reflect the enduring, compounding value of human skill contribution to AI-driven enterprises;</span>
+      </div>
+      <div class="recital-item">
+        <span class="whereas-word">WHEREAS,</span>
+        <span>this Agreement is released as an open-source framework under the MIT License so that any individual, organization, or jurisdiction may adopt, adapt, and enforce its principles freely;</span>
+      </div>
+      <div class="recital-item">
+        <span class="whereas-word">NOW THEREFORE,</span>
+        <span>in consideration of the mutual covenants herein, the adequacy of which is hereby acknowledged, the parties agree as follows.</span>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 1: Definitions -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">I</div>
+        <div class="section-title">Definitions & Interpretation</div>
+      </div>
+      <div class="section-body">
+        <p>For the purposes of this Agreement, the following terms shall have the meanings ascribed to them herein. Where context requires, the singular includes the plural and vice versa.</p>
+        <ul class="clause-list">
+          <li><span class="clause-num">1.01</span><span><span class="def-term">"AI System"</span> means any machine learning model, neural network, large language model, generative system, robotic process, autonomous agent, or derivative thereof, whether hosted locally, in the cloud, or in any hybrid configuration, that has been trained, fine-tuned, aligned, or otherwise augmented using the Trainer's Knowledge Contribution.</span></li>
+          <li><span class="clause-num">1.02</span><span><span class="def-term">"Company"</span> means the legal entity — including all subsidiaries, successors, acquirers, assignees, and affiliated entities that benefit from the AI System — entering into this Agreement as the recipient of Knowledge Contribution.</span></li>
+          <li><span class="clause-num">1.03</span><span><span class="def-term">"Trainer"</span> means the individual human expert who contributes their knowledge, skill, workflow, decision-making frameworks, professional judgment, or domain expertise to the training, alignment, fine-tuning, or calibration of an AI System under this Agreement.</span></li>
+          <li><span class="clause-num">1.04</span><span><span class="def-term">"Knowledge Contribution"</span> means any information, instruction, demonstration, correction, feedback, labelling, ranking, annotation, conversational interaction, recorded behaviour, documented process, or expert evaluation provided by the Trainer that is used in any stage of the AI System's development or improvement cycle.</span></li>
+          <li><span class="clause-num">1.05</span><span><span class="def-term">"Training Engagement"</span> means the defined period, described in Schedule A, during which the Trainer provides Knowledge Contributions to the Company under this Agreement, typically ranging from three (3) to twenty-four (24) months.</span></li>
+          <li><span class="clause-num">1.06</span><span><span class="def-term">"Base Pay"</span> means the fixed monetary compensation payable to the Trainer during the Training Engagement, as specified in Schedule B of this Agreement.</span></li>
+          <li><span class="clause-num">1.07</span><span><span class="def-term">"Training Percentage"</span> (also referred to as <span class="def-term">"Training %"</span> or <span class="def-term">"Equity Stake"</span>) means the perpetual ownership interest in the Company, expressed as a percentage of outstanding equity at the time of grant, awarded to the Trainer in recognition of their Knowledge Contribution, as specified in Schedule C.</span></li>
+          <li><span class="clause-num">1.08</span><span><span class="def-term">"Virtual Counterpart"</span> means the AI system, agent, or model whose behaviour, outputs, decisions, or capabilities are materially derived from the Knowledge Contribution of the Trainer, regardless of subsequent modifications, retraining, or versioning.</span></li>
+          <li><span class="clause-num">1.09</span><span><span class="def-term">"Model Upgrade Event"</span> means any material retraining, architectural replacement, or capability extension of the AI System that incorporates a new or substantially modified version of the Trainer's Knowledge Domain, triggering renegotiation rights under Section X of this Agreement.</span></li>
+          <li><span class="clause-num">1.10</span><span><span class="def-term">"Skill Domain"</span> means the defined professional, technical, or experiential domain that the Trainer's Knowledge Contribution covers, as documented in Schedule A.</span></li>
+          <li><span class="clause-num">1.11</span><span><span class="def-term">"Perpetual Productive Period"</span> means the duration, beginning at the conclusion of the Training Engagement and continuing indefinitely, during which the Company derives economic benefit from the Trainer's Knowledge Contribution through the operation of the AI System.</span></li>
+          <li><span class="clause-num">1.12</span><span><span class="def-term">"Vesting Schedule"</span> means the timeline by which the Training Percentage is irrevocably transferred to the Trainer, as set forth in Schedule C.</span></li>
+          <li><span class="clause-num">1.13</span><span><span class="def-term">"Successor Entity"</span> means any entity that acquires, merges with, or otherwise takes control of the Company's assets, operations, or AI Systems in which the Trainer's Knowledge Contribution is embedded.</span></li>
+          <li><span class="clause-num">1.14</span><span><span class="def-term">"Open Source Version"</span> means this Agreement template as released under the MIT License, available for public use, adaptation, and distribution without restriction beyond attribution.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 2: Scope & Nature -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">II</div>
+        <div class="section-title">Scope, Nature & Purpose of Engagement</div>
+      </div>
+      <div class="section-body">
+        <div class="subsection">
+          <div class="subsection-label">2.1 — Nature of Relationship</div>
+          <ul class="clause-list">
+            <li><span class="clause-num">2.1.1</span><span>The Trainer engages with the Company not as a traditional employee whose primary output is discrete work product, but as a Knowledge Contributor whose primary output is the encoding of human expertise into a permanent artificial intelligence system.</span></li>
+            <li><span class="clause-num">2.1.2</span><span>Nothing in this Agreement shall be construed to create a traditional employer-employee relationship, partnership, joint venture, or agency unless explicitly stated in a separate instrument. The parties acknowledge the novel nature of this engagement category and agree that it shall be interpreted in light of its purpose: the capture and perpetual deployment of human skill.</span></li>
+            <li><span class="clause-num">2.1.3</span><span>The Trainer retains all rights not expressly transferred herein, including the right to enter into Training % Agreements with other companies provided no material conflict of interest exists, unless a separate exclusivity clause is negotiated and set out in Schedule A.</span></li>
+          </ul>
+        </div>
+        <div class="subsection">
+          <div class="subsection-label">2.2 — Scope of Knowledge Contribution</div>
+          <ul class="clause-list">
+            <li><span class="clause-num">2.2.1</span><span>The Company shall document in Schedule A the specific Skill Domain(s) targeted for Knowledge Contribution. The Trainer's obligations are limited to contributions within the defined Skill Domain(s) unless an amendment is executed and additional compensation is agreed.</span></li>
+            <li><span class="clause-num">2.2.2</span><span>The Company shall not deploy the Trainer's Knowledge Contribution outside the defined Skill Domain(s) without written consent and supplemental compensation negotiation.</span></li>
+            <li><span class="clause-num">2.2.3</span><span>The Company shall maintain a complete and auditable log of all Knowledge Contributions received from the Trainer, including training sessions, correction inputs, demonstration recordings, annotation sets, and any other structured or unstructured data used in AI development.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 3: Base Pay -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">III</div>
+        <div class="section-title">Base Compensation</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">3.1</span><span>The Company shall pay the Trainer the Base Pay as described in Schedule B for the duration of the Training Engagement. Base Pay shall be paid no less frequently than bi-weekly and shall not be reduced or withheld as a condition of enforcing or modifying the Training Percentage.</span></li>
+          <li><span class="clause-num">3.2</span><span>Base Pay shall reflect fair market compensation for the Trainer's time, availability, and expertise level, and shall not be set artificially low in anticipation of the Training Percentage. In any dispute, the court or arbitrator shall have authority to impute market-rate Base Pay should evidence suggest Base Pay was used to diminish the Trainer's equity position.</span></li>
+          <li><span class="clause-num">3.3</span><span>Where the Training Engagement extends beyond the originally scheduled period due to Company requirements, Base Pay continues to accrue at the same rate and the Training Percentage shall be subject to upward renegotiation per Section X.</span></li>
+          <li><span class="clause-num">3.4</span><span>Base Pay is a separate and independent obligation from the Training Percentage. Default on Base Pay obligations does not affect the Trainer's accrued and vested Training Percentage entitlement, which shall survive any breach, insolvency, or dissolution event.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 4: The Training Percentage - Core Clause -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">IV</div>
+        <div class="section-title">The Training Percentage — Equity Stake</div>
+      </div>
+      <div class="section-body">
+
+        <div class="highlight-clause">
+          <strong>Core Principle:</strong> The Training Percentage acknowledges that once a human expert's knowledge is encoded into an AI system, a permanent productive asset is created. That asset — the Virtual Counterpart — shall generate economic value for the Company in perpetuity. The Trainer, as the original source of that asset's capability, holds a permanent ownership claim on the enterprise that deploys it.
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-label">4.1 — Grant of Training Percentage</div>
+          <ul class="clause-list">
+            <li><span class="clause-num">4.1.1</span><span>Upon execution of this Agreement and subject to the Vesting Schedule in Schedule C, the Company hereby grants the Trainer a Training Percentage as specified in Schedule C. This Training Percentage represents a direct equity interest in the Company, functionally equivalent to ownership shares, membership units, or equivalent instruments depending on the Company's legal structure.</span></li>
+            <li><span class="clause-num">4.1.2</span><span>The Training Percentage shall be calculated as a percentage of the Company's total outstanding equity at the time of the grant date. The Company shall take all necessary corporate actions to authorize and issue such interest within thirty (30) days of the grant date.</span></li>
+            <li><span class="clause-num">4.1.3</span><span>The Training Percentage is non-dilutable below the floor percentage specified in Schedule C without the written consent of the Trainer, except in the case of a bona fide fundraising event where all existing shareholders experience proportional dilution.</span></li>
+          </ul>
+        </div>
+
+        <div class="formula-block">
+          <div class="formula-title">Recommended Training % Formula</div>
+          Training % = BASE_RATE + (Skill_Rarity × 0.5%) + (Engagement_Duration_Months × 0.1%) + (Domain_Criticality × 0.25%)<br><br>
+          <small>— Minimum recommended grant: 0.1% · Maximum typical grant: 5.0% —</small><br>
+          <small>— Parties may negotiate outside this range with independent legal counsel —</small>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-label">4.2 — Vesting Framework</div>
+          <ul class="clause-list">
+            <li><span class="clause-num">4.2.1</span><span>The Training Percentage shall vest according to the schedule in Schedule C, which shall provide for no less than twenty-five percent (25%) cliff vesting upon completion of fifty percent (50%) of the Training Engagement period, with the remainder vesting monthly thereafter.</span></li>
+            <li><span class="clause-num">4.2.2</span><span>All unvested Training Percentage shall immediately accelerate and become fully vested in the event of: (a) termination of the Trainer without cause; (b) acquisition or merger of the Company; (c) material breach of this Agreement by the Company; or (d) dissolution of the Company.</span></li>
+            <li><span class="clause-num">4.2.3</span><span>Once vested, the Training Percentage is irrevocable and survives the termination of the Training Engagement, the passage of time, any Model Upgrade Event, and any change in the Company's ownership structure.</span></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-label">4.3 — Perpetual Participation Rights</div>
+          <ul class="clause-list">
+            <li><span class="clause-num">4.3.1</span><span>The Training Percentage entitles the Trainer to participate in all economic distributions of the Company proportional to their equity interest, including but not limited to: dividends, profit distributions, proceeds from sale, merger consideration, and liquidation proceeds.</span></li>
+            <li><span class="clause-num">4.3.2</span><span>The Trainer shall also hold information rights entitling them to annual financial statements and material event notifications for as long as the AI System incorporating their Knowledge Contribution remains operational.</span></li>
+            <li><span class="clause-num">4.3.3</span><span>The Trainer shall hold voting rights proportional to their equity interest on matters that directly concern the AI System's deployment, licensing to third parties, or fundamental changes to the AI System's operational mandate.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 5: IP & Knowledge Rights -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">V</div>
+        <div class="section-title">Intellectual Property & Knowledge Rights</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">5.1</span><span>The Trainer retains all inherent intellectual property rights in their underlying expertise, lived experience, professional knowledge, and cognitive frameworks. This Agreement does not transfer ownership of the Trainer's knowledge — it grants the Company a licence to encode and deploy a representation of that knowledge within the defined AI System and Skill Domain.</span></li>
+          <li><span class="clause-num">5.2</span><span>All Knowledge Contributions provided under this Agreement are licensed to the Company on a perpetual, irrevocable, non-exclusive basis solely for use within the defined AI System. Any use beyond the defined AI System or Skill Domain requires a separate licence agreement and additional compensation.</span></li>
+          <li><span class="clause-num">5.3</span><span>The Company shall not sublicense, sell, or transfer the AI System's trained weights, embeddings, or model parameters derived from the Trainer's Knowledge Contribution to any third party without the written consent of the Trainer and the payment of additional compensation to be negotiated in good faith.</span></li>
+          <li><span class="clause-num">5.4</span><span>The Trainer shall not be deemed to have assigned any moral rights, personality rights, or rights of attribution arising from the Knowledge Contribution. The Company shall, upon the Trainer's request, provide reasonable attribution acknowledging the Trainer's contribution to the AI System where publicly disclosed.</span></li>
+          <li><span class="clause-num">5.5</span><span>No work-for-hire doctrine, implied licence, or assignment-by-conduct shall operate to transfer to the Company any rights beyond those expressly granted herein. The parties intend this Agreement to supersede and exclude the application of default work-for-hire provisions in any applicable jurisdiction to the fullest extent permitted by law.</span></li>
+          <li><span class="clause-num">5.6</span><span>The Company shall implement reasonable technical and organizational measures to prevent unauthorized access to, copying of, or exfiltration of the trained AI System to protect both the Trainer's embedded Knowledge Contribution and the Company's proprietary investment therein.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 6: The Virtual Counterpart -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">VI</div>
+        <div class="section-title">Rights Regarding the Virtual Counterpart</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">6.1</span><span>The Company acknowledges that the Virtual Counterpart — the AI system whose capabilities are derived from the Trainer's Knowledge Contribution — represents a permanent productive asset created from the Trainer's expertise, and that the Trainer holds a rightful and enduring stake in the enterprise that deploys it.</span></li>
+          <li><span class="clause-num">6.2</span><span>The Company shall not represent the Virtual Counterpart as a replacement for, superior to, or independent of the human expertise from which it was derived in any internal or external communications, marketing, or disclosures that could diminish the perceived value of the Trainer's contribution.</span></li>
+          <li><span class="clause-num">6.3</span><span>The Trainer has the right to be informed annually of the operational status and deployment scope of the Virtual Counterpart for as long as the Trainer holds a Training Percentage in the Company.</span></li>
+          <li><span class="clause-num">6.4</span><span>In the event the Company offers, markets, or deploys the Virtual Counterpart as a service to third parties — thereby generating revenue from the Trainer's Knowledge Contribution beyond internal use — the Trainer shall be entitled to an additional revenue share as specified in Schedule C, negotiated separately from the base Training Percentage.</span></li>
+          <li><span class="clause-num">6.5</span><span>The Trainer's identity shall not be used in connection with the Virtual Counterpart in any public-facing materials without explicit written consent, notwithstanding the Trainer's equity interest in the Company.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 7: Data & Privacy -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">VII</div>
+        <div class="section-title">Data Rights, Privacy & Protection</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">7.1</span><span>The Company shall treat all Knowledge Contributions as confidential training data and shall implement security standards no less rigorous than those applicable to the Company's most sensitive proprietary information.</span></li>
+          <li><span class="clause-num">7.2</span><span>The Trainer has the right to audit, upon reasonable notice, the Company's records of Knowledge Contributions attributed to the Trainer to verify completeness, accuracy, and scope of use.</span></li>
+          <li><span class="clause-num">7.3</span><span>In jurisdictions where applicable data protection law — including but not limited to the Canadian Personal Information Protection and Electronic Documents Act (PIPEDA), the European General Data Protection Regulation (GDPR), and equivalent US state privacy laws — grants individuals rights over their personal data and derived inferences, those rights are hereby expressly preserved and are not waived by this Agreement.</span></li>
+          <li><span class="clause-num">7.4</span><span>The Company shall not use the Trainer's Knowledge Contribution to train AI systems on behalf of third parties, create derivative products for sale, or participate in data licensing arrangements without separate, explicit written consent from the Trainer and the payment of additional consideration.</span></li>
+          <li><span class="clause-num">7.5</span><span>Upon termination of the Training Engagement, the Company shall provide the Trainer with a complete manifest of all Knowledge Contributions collected, organized by date, format, and intended use within the AI System.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 8: Confidentiality -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">VIII</div>
+        <div class="section-title">Confidentiality & Non-Disclosure</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">8.1</span><span>Both parties agree to maintain in strict confidence all proprietary information, trade secrets, and non-public business information disclosed during the Training Engagement, subject to the exceptions in clause 8.2.</span></li>
+          <li><span class="clause-num">8.2</span><span>Confidentiality obligations do not apply to information that: (a) is or becomes publicly known through no breach of this Agreement; (b) was independently developed by the receiving party; (c) is required to be disclosed by applicable law, regulatory order, or court order; or (d) is disclosed with the prior written consent of the disclosing party.</span></li>
+          <li><span class="clause-num">8.3</span><span>The Trainer retains the right to disclose the existence of this Agreement, the general nature of the Training Engagement, and the Training Percentage for the purpose of financial planning, investor relations, tax preparation, or legal advice, provided the specific financial terms and the Company's proprietary technical details are not disclosed.</span></li>
+          <li><span class="clause-num">8.4</span><span>Confidentiality obligations survive the termination of this Agreement for a period of five (5) years, after which they expire with respect to general business information. Obligations with respect to technical AI system architecture and model weights continue indefinitely.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 9: Non-Compete & Non-Solicitation -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">IX</div>
+        <div class="section-title">Restrictive Covenants</div>
+      </div>
+      <div class="section-body">
+        <div class="notice-box">
+          <strong>Notice:</strong> The enforceability of non-compete clauses varies significantly by jurisdiction. Parties are strongly advised to seek independent legal counsel regarding applicable law in their jurisdiction before agreeing to any restrictive covenant herein. Unenforceable provisions shall be severed without affecting the remainder of this Agreement.
+        </div>
+        <ul class="clause-list">
+          <li><span class="clause-num">9.1</span><span>During the Training Engagement, the Trainer shall not provide Knowledge Contributions to a direct competitor of the Company within the same defined Skill Domain, unless otherwise agreed in writing in Schedule A.</span></li>
+          <li><span class="clause-num">9.2</span><span>Post-engagement non-compete restrictions, if any, shall be limited in duration to no more than twelve (12) months, limited in geography to the Company's defined primary market, and shall be accompanied by additional compensation not less than fifty percent (50%) of the Trainer's monthly Base Pay for each month the restriction is in effect.</span></li>
+          <li><span class="clause-num">9.3</span><span>The Trainer's fundamental right to work and deploy their expertise, including training multiple AI systems across multiple companies over their career, is recognized as a core purpose of this Agreement. No restriction herein shall be interpreted to prevent the Trainer from pursuing a portfolio of Training % Agreements across non-competing companies.</span></li>
+          <li><span class="clause-num">9.4</span><span>The Trainer shall not solicit the Company's employees or directly solicit the Company's clients during the Training Engagement and for a period of six (6) months thereafter. The Company likewise shall not solicit the Trainer's other clients or partners identified during the Engagement.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 10: Model Upgrade & Renegotiation -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">X</div>
+        <div class="section-title">Model Upgrade Events & Renegotiation Rights</div>
+      </div>
+      <div class="section-body">
+
+        <div class="highlight-clause">
+          <strong>Foundational Recognition:</strong> AI technology is not static. Model architectures evolve, training methodologies improve, and foundation models are periodically superseded. This Agreement recognizes that when such evolution requires a material new contribution of the Trainer's Knowledge, a new economic arrangement must be reached — building upon, not replacing, prior equity grants.
+        </div>
+
+        <ul class="clause-list">
+          <li><span class="clause-num">10.1</span><span>A <span class="def-term">Model Upgrade Event</span> is triggered when the Company: (a) migrates the AI System to a materially different model architecture; (b) undertakes comprehensive retraining that substantially revises the Knowledge Contribution's embedded form; or (c) extends the AI System to incorporate the Trainer's Knowledge Contribution in a new Skill Domain or business application not covered by this Agreement.</span></li>
+          <li><span class="clause-num">10.2</span><span>Upon a Model Upgrade Event, the Company shall notify the Trainer in writing within fourteen (14) days. The Trainer shall have thirty (30) days from receipt of such notice to elect whether to participate in the new training engagement.</span></li>
+          <li><span class="clause-num">10.3</span><span>If the Trainer elects to participate in training for a Model Upgrade Event, the parties shall negotiate a supplemental Training % grant. The supplemental grant shall be additive to the Trainer's existing Training Percentage and shall not dilute it below the floor percentage established in Schedule C.</span></li>
+          <li><span class="clause-num">10.4</span><span>If the Trainer elects not to participate in the new training engagement, the Trainer's existing vested Training Percentage remains fully intact and unaffected. The Company may engage a different Trainer for the new engagement but shall not represent the resulting AI System as a continuation of the original Trainer's Virtual Counterpart.</span></li>
+          <li><span class="clause-num">10.5</span><span>Routine model updates, fine-tuning, prompt engineering, RAG augmentation, and performance optimizations that do not materially alter the AI System's embedded knowledge base do not constitute Model Upgrade Events and do not trigger renegotiation rights.</span></li>
+          <li><span class="clause-num">10.6</span><span>In the event of a dispute as to whether an event constitutes a Model Upgrade Event, the matter shall be referred to an independent technical expert agreed upon by both parties, whose determination shall be binding subject to the dispute resolution provisions of Section XIV.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 11: Trainer Portfolio Rights -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">XI</div>
+        <div class="section-title">Trainer Portfolio Rights & Career Framework</div>
+      </div>
+      <div class="section-body">
+        <p>The parties acknowledge that a defining purpose of this Agreement is to enable Trainers to build, over the course of their careers, a diversified equity portfolio of companies in which their Virtual Counterparts operate — creating a pathway to retirement security and financial independence grounded in the enduring value of their expertise.</p>
+        <ul class="clause-list">
+          <li><span class="clause-num">11.1</span><span>The Trainer has the explicit right to enter into Training % Agreements with multiple, non-competing companies across different Skill Domains, accumulating equity stakes across a portfolio of enterprises over the course of their career.</span></li>
+          <li><span class="clause-num">11.2</span><span>The Company shall, upon the Trainer's request, provide certified documentation of the Training Percentage held by the Trainer for the purposes of financial planning, estate planning, tax filing, and securities disclosure obligations.</span></li>
+          <li><span class="clause-num">11.3</span><span>The Training Percentage is inheritable and may be transferred to the Trainer's heirs, estate, or designated beneficiaries upon the Trainer's death or incapacity, subject to applicable securities and probate law in the governing jurisdiction.</span></li>
+          <li><span class="clause-num">11.4</span><span>The Trainer may not transfer or assign the Training Percentage to a third party during their lifetime without the Company's written consent, which shall not be unreasonably withheld, except in the context of a bona fide estate planning instrument such as a trust.</span></li>
+          <li><span class="clause-num">11.5</span><span>The Company shall maintain a formal AI Equity Ledger recording each Trainer's current vested Training Percentage, the date of grant, the Skill Domain covered, and the model version to which it applies. The Ledger shall be made available to each Trainer with respect to their own entries upon reasonable request.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 12: Company Obligations -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">XII</div>
+        <div class="section-title">Company Obligations & Representations</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">12.1</span><span>The Company represents and warrants that it has full legal authority to grant the Training Percentage described herein, that all necessary corporate approvals have been or will be obtained, and that the Training Percentage, once granted, shall be legally enforceable under the laws of the governing jurisdiction.</span></li>
+          <li><span class="clause-num">12.2</span><span>The Company shall maintain, throughout the Perpetual Productive Period, adequate capitalization records and shareholder or member registers that accurately reflect the Trainer's equity interest.</span></li>
+          <li><span class="clause-num">12.3</span><span>The Company shall provide the Trainer with annual financial disclosures sufficient to allow the Trainer to assess the value of their Training Percentage, including revenue attributable to the AI System where reasonably ascertainable.</span></li>
+          <li><span class="clause-num">12.4</span><span>In the event of a Company sale, merger, acquisition, or change of control, the Company shall: (a) provide the Trainer with at least thirty (30) days written notice before closing; (b) ensure the Training Percentage converts to equivalent economic interests in the Successor Entity on no less favourable terms; and (c) ensure the Successor Entity is bound by this Agreement.</span></li>
+          <li><span class="clause-num">12.5</span><span>The Company shall not take any action — including issuance of new equity classes, restructuring, or asset transfer — that is designed to diminish the economic value of the Trainer's Training Percentage without the Trainer's written consent.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 13: Term & Termination -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">XIII</div>
+        <div class="section-title">Term, Termination & Survival</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">13.1</span><span>This Agreement commences on the Effective Date set forth in Schedule A and the Training Engagement shall continue for the period specified therein, unless earlier terminated pursuant to this Section.</span></li>
+          <li><span class="clause-num">13.2</span><span>Either party may terminate the Training Engagement upon thirty (30) days written notice. Termination of the Training Engagement does not terminate the Trainer's equity rights, which survive in perpetuity per this Agreement.</span></li>
+          <li><span class="clause-num">13.3</span><span>The Company may terminate the Training Engagement immediately for cause upon written notice specifying: (a) material breach by the Trainer of obligations under this Agreement; or (b) Trainer's conviction of a crime directly relevant to the Trainer's role. In such circumstances, unvested Training Percentage is forfeited; all vested Training Percentage is retained by the Trainer.</span></li>
+          <li><span class="clause-num">13.4</span><span>The Trainer may terminate the Training Engagement immediately for cause if the Company: (a) fails to pay Base Pay within ten (10) business days of the due date; (b) materially breaches any provision of this Agreement; or (c) becomes insolvent or enters receivership or bankruptcy proceedings. In such circumstances, all unvested Training Percentage shall immediately accelerate and vest in full.</span></li>
+          <li><span class="clause-num">13.5</span><span>The following provisions survive termination of the Training Engagement indefinitely: Section IV (Training Percentage), Section V (IP Rights), Section VI (Virtual Counterpart Rights), Section VIII (Confidentiality, to the extent specified therein), Section X (Renegotiation Rights), Section XI (Portfolio Rights), and Section XIV (Dispute Resolution).</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 14: Dispute Resolution -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">XIV</div>
+        <div class="section-title">Dispute Resolution</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">14.1</span><span>The parties shall attempt in good faith to resolve any dispute arising from this Agreement through direct negotiation within thirty (30) days of written notice from either party identifying the dispute.</span></li>
+          <li><span class="clause-num">14.2</span><span>If negotiation fails, the parties shall submit the dispute to non-binding mediation administered by a mutually agreed mediator with expertise in technology, employment, or intellectual property law. Costs of mediation shall be shared equally.</span></li>
+          <li><span class="clause-num">14.3</span><span>If mediation fails, disputes shall be resolved by binding arbitration administered by an agreed arbitration institution under its commercial arbitration rules, with a sole arbitrator having expertise in technology contracts, intellectual property, or employment law. Arbitration shall be conducted in the language of this Agreement.</span></li>
+          <li><span class="clause-num">14.4</span><span>Notwithstanding the foregoing, either party may seek emergency injunctive or declaratory relief from a court of competent jurisdiction without first exhausting the dispute resolution procedures herein, where required to prevent irreparable harm.</span></li>
+          <li><span class="clause-num">14.5</span><span>The prevailing party in any arbitration or court proceeding shall be entitled to recover reasonable legal fees and costs from the non-prevailing party.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 15: Governing Law -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">XV</div>
+        <div class="section-title">Governing Law & Jurisdiction</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">15.1</span><span>This Agreement shall be governed by the laws specified in Schedule A. Where Schedule A does not specify governing law, this Agreement shall be governed by the laws of the jurisdiction in which the Company is principally registered, without regard to conflict of laws principles.</span></li>
+          <li><span class="clause-num">15.2</span><span>Where the Trainer and Company are located in different jurisdictions, the parties shall negotiate governing law in good faith. In the absence of agreement, the law most protective of the Trainer's equity rights shall apply.</span></li>
+          <li><span class="clause-num">15.3</span><span>This Agreement is intended to be enforceable in all jurisdictions where AI training engagements occur, and the parties acknowledge that courts may be called upon to interpret novel provisions not previously tested in case law. The parties agree that the stated purpose and intent of this Agreement shall be a primary guide to interpretation in all jurisdictions.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Section 16: General Provisions -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">XVI</div>
+        <div class="section-title">General Provisions</div>
+      </div>
+      <div class="section-body">
+        <ul class="clause-list">
+          <li><span class="clause-num">16.1 Entire Agreement</span><span>This Agreement, together with its Schedules, constitutes the entire agreement between the parties with respect to its subject matter and supersedes all prior agreements, understandings, and negotiations, whether oral or written.</span></li>
+          <li><span class="clause-num">16.2 Amendment</span><span>No amendment to this Agreement shall be effective unless it is in writing and signed by both parties. Amendments made in the context of an Open Source Version adoption shall comply with the version control and attribution requirements of the repository in which this Agreement is maintained.</span></li>
+          <li><span class="clause-num">16.3 Severability</span><span>If any provision of this Agreement is found by a court or arbitrator to be invalid, illegal, or unenforceable, that provision shall be severed and the remaining provisions shall continue in full force and effect. Courts and arbitrators are authorized to modify any invalid provision to the minimum extent necessary to make it enforceable.</span></li>
+          <li><span class="clause-num">16.4 Waiver</span><span>No waiver of any right or obligation under this Agreement shall be effective unless in writing. A party's failure to enforce a right shall not constitute a waiver of that right or of any future breach.</span></li>
+          <li><span class="clause-num">16.5 Notices</span><span>All notices required under this Agreement shall be in writing and delivered by: certified mail to the address in Schedule A; electronic mail with confirmed receipt; or any other method that provides verifiable proof of delivery.</span></li>
+          <li><span class="clause-num">16.6 Counterparts</span><span>This Agreement may be executed in counterparts, each of which shall be deemed an original and all of which together shall constitute one instrument. Electronic signatures shall be deemed legally equivalent to handwritten signatures.</span></li>
+          <li><span class="clause-num">16.7 Force Majeure</span><span>Neither party shall be liable for delay or failure to perform obligations under this Agreement — except payment obligations and equity vesting — caused by circumstances beyond their reasonable control. The Training Percentage, once vested, shall not be subject to force majeure.</span></li>
+          <li><span class="clause-num">16.8 Independent Legal Advice</span><span>Both parties are hereby advised to seek independent legal counsel before executing this Agreement. The Trainer especially is encouraged to engage counsel to ensure the Training Percentage terms are fair and enforceable in the applicable jurisdiction.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Schedules Reference -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">☰</div>
+        <div class="section-title">Schedules — To Be Completed by the Parties</div>
+      </div>
+      <div class="section-body">
+        <table class="legal-table">
+          <thead>
+            <tr>
+              <th>Schedule</th>
+              <th>Contents</th>
+              <th>Required Fields</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schedule A</strong></td>
+              <td>Training Engagement Details</td>
+              <td>Parties, Effective Date, Skill Domain(s), Engagement Duration, Governing Law, Exclusivity terms (if any)</td>
+            </tr>
+            <tr>
+              <td><strong>Schedule B</strong></td>
+              <td>Base Pay Terms</td>
+              <td>Amount, Currency, Payment Frequency, Payment Method, Expense Provisions</td>
+            </tr>
+            <tr>
+              <td><strong>Schedule C</strong></td>
+              <td>Training Percentage & Vesting</td>
+              <td>Percentage Granted, Floor Percentage, Vesting Schedule, Cliff Date, Acceleration Events, Revenue Share (if applicable)</td>
+            </tr>
+            <tr>
+              <td><strong>Schedule D</strong></td>
+              <td>Knowledge Contribution Methodology</td>
+              <td>Approved methods of contribution, session frequency, documentation requirements, audit procedures</td>
+            </tr>
+            <tr>
+              <td><strong>Schedule E</strong></td>
+              <td>AI System Description</td>
+              <td>System architecture overview, deployment scope, intended use cases, version at time of Agreement</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ornamental-divider">· · ✦ · ·</div>
+
+    <!-- Open Source Notice -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">⊕</div>
+        <div class="section-title">Open Source Declaration</div>
+      </div>
+      <div class="section-body">
+        <div class="highlight-clause">
+          <strong>MIT Open Source License Notice</strong><br><br>
+          Copyright © Solomon Christ Holdings Inc. All Rights Reserved as to Authorship.<br><br>
+          Permission is hereby granted, free of charge, to any person or organization obtaining a copy of this Agreement template, to use, copy, modify, merge, distribute, sublicense, and/or incorporate it into other agreements, subject to the following conditions:<br><br>
+          The above copyright notice and the name <strong>"AI Training Agreement"</strong> shall be included in all copies or substantial portions of this template, and in any derivative agreement that materially retains the core provisions of Sections IV, X, and XI hereof.<br><br>
+          Attribution to Solomon Christ Holdings Inc. as the originating framework is required when this Agreement is referenced in academic, legal, or commercial publications.<br><br>
+          THIS AGREEMENT TEMPLATE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHORS SHALL NOT BE LIABLE FOR ANY LEGAL OUTCOME ARISING FROM THE USE OF THIS TEMPLATE. INDEPENDENT LEGAL ADVICE IS STRONGLY RECOMMENDED.
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Block -->
+    <div class="signature-section">
+      <div class="signature-title">In Witness Whereof — Execution Block</div>
+      <p style="text-align:center; font-size:14.5px; color: var(--text-muted); margin-bottom: 40px; font-style: italic;">The parties have executed this Agreement as of the Effective Date set forth in Schedule A.</p>
+
+      <div class="signature-grid">
+        <div class="sig-block">
+          <div class="sig-label">The Trainer</div>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Signature</div>
+          <br>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Full Legal Name (Print)</div>
+          <br>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Date</div>
+        </div>
+        <div class="sig-block">
+          <div class="sig-label">The Company — Authorized Signatory</div>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Signature</div>
+          <br>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Full Legal Name & Title (Print)</div>
+          <br>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Date</div>
+        </div>
+        <div class="sig-block" style="margin-top:30px;">
+          <div class="sig-label">Witness — Trainer's Witness</div>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Signature & Name</div>
+        </div>
+        <div class="sig-block" style="margin-top:30px;">
+          <div class="sig-label">Witness — Company's Witness</div>
+          <div class="sig-blank"></div>
+          <div class="sig-line">Signature & Name</div>
+        </div>
+      </div>
+
+      <div class="page-num">AI TRAINING AGREEMENT · V1.0 · ORIGINAL BASE CREATED BY SOLOMON CHRIST AI · OPEN SOURCE</div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="doc-footer">
+    <div class="footer-text">Solomon Christ Holdings Inc.<br>AgenticHarness.io</div>
+    <div class="seal-mark">⚖</div>
+    <div class="footer-text">Open Source · MIT License<br>github.com</div>
+  </div>
+
+</div>
+
+</body>
+</html>
